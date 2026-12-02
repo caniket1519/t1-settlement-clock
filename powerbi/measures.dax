@@ -1,0 +1,40 @@
+// Settlement Clock - DAX measures for the Power BI report
+// Tables: fact_trades (one row per trade), dim_counterparty, scenario_levers
+// Relationship: dim_counterparty[counterparty] 1 -> * fact_trades[counterparty]
+
+Trades = COUNTROWS ( fact_trades )
+
+Fails T+2 = CALCULATE ( [Trades], fact_trades[fail_T2] = TRUE () )
+Fails T+1 = CALCULATE ( [Trades], fact_trades[fail_T1] = TRUE () )
+
+Fail % T+2 = DIVIDE ( [Fails T+2], [Trades] )
+Fail % T+1 = DIVIDE ( [Fails T+1], [Trades] )
+
+New Fails from T+1 = [Fails T+1] - [Fails T+2]
+
+Fail Cost T+1 (GBP) = SUM ( fact_trades[cost_T1_gbp] )
+
+Value Failing T+1 (GBP) =
+CALCULATE ( SUM ( fact_trades[value_gbp] ), fact_trades[fail_T1] = TRUE () )
+
+Affirmed by 23:00 % =
+DIVIDE ( CALCULATE ( [Trades], fact_trades[affirm_by_target] = TRUE () ), [Trades] )
+
+Median Slack T+1 (h) = MEDIAN ( fact_trades[slack_T1_h] )
+
+Readiness RAG =
+SWITCH (
+    TRUE (),
+    [Fail % T+1] >= 0.15, "RED",
+    [Fail % T+1] >= 0.12, "AMBER",
+    "GREEN"
+)
+
+// Share of T+1 fails explained by the selected critical path
+Share of T+1 Fails =
+DIVIDE ( [Fails T+1], CALCULATE ( [Fails T+1], ALL ( fact_trades[critical_path] ) ) )
+
+// Ready-by-hour for the finality curve (use a 0-80 hour disconnected table 'Hours')
+Ready by Hour % =
+VAR h = SELECTEDVALUE ( Hours[Hour] )
+RETURN DIVIDE ( CALCULATE ( [Trades], fact_trades[ready_t] <= h ), CALCULATE ( [Trades], ALL ( Hours ) ) )

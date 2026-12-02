@@ -1,0 +1,4 @@
+__pycache__/
+outputs/settlement_clock.db
+outputs/trades_full.csv
+powerbi/fact_trades.csv

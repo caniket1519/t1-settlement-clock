@@ -1,0 +1,30 @@
+name: Rebuild analysis
+
+# Re-runs the simulation whenever code or assumptions change and commits the
+# refreshed charts, tables and memo, so the README always matches the code.
+on:
+  push:
+    paths: ["src/**", "sql/**", "run.py", "requirements.txt"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - run: python run.py
+      - run: python tests/test_clock.py
+      - name: Commit refreshed outputs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add images outputs reports data powerbi
+          git diff --cached --quiet || git commit -m "Rebuild charts, tables and memo"
+          git push

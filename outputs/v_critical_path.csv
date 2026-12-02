@@ -1,0 +1,13 @@
+critical_path,fails_T2,fails_T1,new_fails_from_T1,share_of_T1_fails_pct,cost_T1_gbp
+FX funding late,0,509,509,29.7,25772.0
+Manual affirmation,7,250,243,14.6,12900.0
+Stock not in position,39,205,166,12.0,11293.0
+Late allocation (client time zone),6,132,126,7.7,6942.0
+Break: ssi mismatch,76,113,37,6.6,6493.0
+Break: commission mismatch,9,106,97,6.2,5347.0
+Break: missing trade,63,89,26,5.2,5680.0
+Break: settle date mismatch,17,84,67,4.9,4482.0
+Break: price mismatch,7,75,68,4.4,3754.0
+Break: quantity mismatch,4,67,63,3.9,3639.0
+Break: counterparty mismatch,14,56,42,3.3,2919.0
+Break: duplicate booking,7,26,19,1.5,1415.0

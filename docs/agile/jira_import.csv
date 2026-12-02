@@ -1,0 +1,10 @@
+Key (reference),Summary,Issue Type,Description,Story Points,Sprint
+T1-1,"As an ops manager, I want a realistic trade book (clients in 4 regions, 12 counterparties)",Story,"As an ops manager, I want a realistic trade book (clients in 4 regions, 12 counterparties). AC: 60 business days; every field documented in assumptions.md",3,Sprint 1
+T1-2,"As an analyst, I want each trade's lifecycle timed in working hours",Story,"As an analyst, I want each trade's lifecycle timed in working hours. AC: Breaks found after 18:00 wait until 08:00; unit-tested",5,Sprint 1
+T1-3,"As an ops manager, I want the T+2 fail rate to look like today",Story,"As an ops manager, I want the T+2 fail rate to look like today. AC: T+2 fail rate under 2.5%",2,Sprint 1
+T1-4,"As a change lead, I want the T+1 fail rate and the critical-path step for every failing trade",Story,"As a change lead, I want the T+1 fail rate and the critical-path step for every failing trade. AC: Every fail has one cause and a cost; T+1 never beats T+2",5,Sprint 1
+T1-5,"As a change lead, I want each lever tested as a what-if on the same trades",Story,"As a change lead, I want each lever tested as a what-if on the same trades. AC: Six levers + combined run; fails avoided and cost avoided reported",5,Sprint 2
+T1-6,"As a relationship manager, I want a counterparty scorecard with RAG status",Story,"As a relationship manager, I want a counterparty scorecard with RAG status. AC: SQL view: median affirmation time, auto-affirm rate, T+1 fail rate, RAG",3,Sprint 2
+T1-7,"As an ops lead, I want a region × hour heatmap of fails",Story,"As an ops lead, I want a region × hour heatmap of fails. AC: Shows where afternoon overseas trades fail",2,Sprint 2
+T1-8,"As a steering committee member, I want a one-page readiness memo",Story,"As a steering committee member, I want a one-page readiness memo. AC: States gap, ranked roadmap, caveats",2,Sprint 2
+T1-9,"As a BI developer, I want a Power BI star schema and DAX measures",Story,"As a BI developer, I want a Power BI star schema and DAX measures. AC: fact_trades + dims + measures.dax + page spec",3,Sprint 2

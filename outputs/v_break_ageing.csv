@@ -1,0 +1,9 @@
+break_type,breaks,avg_hours_to_clear,cleared_within_12h,older_than_24h,fail_pct_T1
+missing_trade,93,67.4,0,81,95.7
+ssi_mismatch,120,53.0,3,100,95.0
+counterparty_mismatch,69,27.8,6,39,81.2
+settle_date_mismatch,141,23.4,28,42,63.1
+duplicate_booking,48,19.0,13,12,58.3
+commission_mismatch,230,17.1,70,40,50.4
+quantity_mismatch,197,13.6,83,10,39.1
+price_mismatch,273,10.4,145,8,33.0

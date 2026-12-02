@@ -1,0 +1,8 @@
+lever,fails_T1,fails_avoided,cost_avoided_gbp,fail_rate_T1
+Auto-affirmation for low-automation counterparties,1420,292,15538.17,0.10725885640909434
+SSI validation at onboarding,1608,104,6041.42,0.12145932472241106
+Electronic allocation at execution,1391,321,16946.63,0.10506835863735932
+Book FX at execution,1479,233,11868.73,0.1117153863584863
+Recall lent stock at execution,1625,87,5140.12,0.12274340962308332
+Intraday matching at execution,1522,190,10294.12,0.11496336581312788
+ALL levers combined,743,969,51726.32,0.05612206359996979
